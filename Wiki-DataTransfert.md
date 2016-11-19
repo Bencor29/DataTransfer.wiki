@@ -28,7 +28,7 @@ La fonction `sendString(String str);` de l'objet DataTransfert est applicable au
     client.sendString("Je peux me connecter ?");
     server.sendString("Oui, aller viens !");
 
-Ici, un problème survient, la fonction `sendSting` sur un serveur envoie l'information à tous les clients connectés! Il faudra donc, pouvoir répondre uniquement à un client, pour cela il faut d'abord lire les données reçues.
+Ici, un problème survient, la fonction `sendString` sur un serveur envoie l'information à tous les clients connectés! Il faudra donc, pouvoir répondre uniquement à un client, pour cela il faut d'abord lire les données reçues.
 
 ## Lire des données reçues
 
@@ -49,3 +49,5 @@ On imagine que nous sommes dans la fonction `receive(ReceivedString received)` d
         received.reply("Mot de passe correct!");
         logeds.add(received.getSocket());
     } else received.reply("Mot de passe incorrect!");
+
+Ici, quand on reçoit une chaine de caractère, on vérifie si c'est "yourPassword" et puis on répond en fonction de si c'est le cas ou non.
