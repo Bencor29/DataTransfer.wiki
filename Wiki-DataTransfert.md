@@ -21,4 +21,18 @@ Le constructeur de la classe est sous le forme:
 
 ### Théorie
 
-La fonction `sendString(String str);` est applicable aux clients **ET** aux serveurs.
+La fonction `sendString(String str);` de l'objet DataTransfert est applicable aux clients **ET** aux serveurs.
+
+### Exemples :
+
+> client.sendString("Je peux me connecter ?");
+> 
+> server.sendString("Oui, aller viens !");
+
+Ici, un problème survient, la fonction `sendSting` sur un serveur envoie l'information à tous les clients connectés! Il faudra donc, pouvoir répondre uniquement à un client, pour cela il faut d'abord lire les données reçues.
+
+## Lire des données reçues
+
+### Théorie
+
+Pour cela, il vous faudra créer une classe implémenté de Transfert
