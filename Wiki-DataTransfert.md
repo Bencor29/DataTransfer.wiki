@@ -1,0 +1,23 @@
+
+# **Wiki DataTransfert - FR**
+
+## Créer une instance
+
+### Théorie
+
+Le constructeur de la classe est sous le forme:
+`new DataTransfert(InetAddress, Integer, TransfertType);`
+####
+* InetAddress représente l'adresse du serveur (null si on instancie un serveur)
+* Integer représente le port de connexion
+* TransfertType représente le type du DataTransfert (CLIENT ou SERVER)
+
+### Exemples:
+> DataTransfert client = new DataTransfert(InetAddress.getByName("subdomain.youdomain.com"), 29150, TransfertType.CLIENT);
+> DataTransfert server = new DataTransfert(null, 29150, TransfertType.CLIENT);
+
+## Envoyer des données
+
+### Théorie
+
+La fonction `sendString(String str);` est applicable aux clients **ET** aux serveurs.
