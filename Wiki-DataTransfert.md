@@ -12,10 +12,11 @@ Le constructeur de la classe est sous le forme:
 * Integer représente le port de connexion
 * TransfertType représente le type du DataTransfert (CLIENT ou SERVER)
 
-### Exemples:
-> DataTransfert client = new DataTransfert(InetAddress.getByName("subdomain.youdomain.com"), 29150, TransfertType.CLIENT);
->
-> DataTransfert server = new DataTransfert(null, 29150, TransfertType.CLIENT);
+### Exemples :
+
+`DataTransfert client = new DataTransfert(InetAddress.getByName("subdomain.youdomain.com"), 29150, TransfertType.CLIENT);`
+
+`DataTransfert server = new DataTransfert(null, 29150, TransfertType.CLIENT);`
 
 ## Envoyer des données
 
@@ -25,9 +26,9 @@ La fonction `sendString(String str);` de l'objet DataTransfert est applicable au
 
 ### Exemples :
 
-> client.sendString("Je peux me connecter ?");
-> 
-> server.sendString("Oui, aller viens !");
+`client.sendString("Je peux me connecter ?");`
+
+`server.sendString("Oui, aller viens !");`
 
 Ici, un problème survient, la fonction `sendSting` sur un serveur envoie l'information à tous les clients connectés! Il faudra donc, pouvoir répondre uniquement à un client, pour cela il faut d'abord lire les données reçues.
 
@@ -35,4 +36,14 @@ Ici, un problème survient, la fonction `sendSting` sur un serveur envoie l'info
 
 ### Théorie
 
-Pour cela, il vous faudra créer une classe implémenté de Transfert
+Pour cela, il vous faudra créer une classe implémenté de TransfertListener. Vous devez utiliser la fonction `public void receive(ReceivedString received)`. Cet objet est composé des fonctions suivante :
+
+* `getString()` pour récupérer les données
+* `getSocket()` pour vous aider à identifier le client pour les serveurs
+* `reply(String)` pour répondre directement
+
+### Exemples :
+
+On imagine que nous sommes dans la fonction `receive(ReceivedString received)` dans un objet implémenté de TransfertListener.
+
+`
