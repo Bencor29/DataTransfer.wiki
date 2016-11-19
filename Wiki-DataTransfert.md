@@ -14,6 +14,7 @@ Le constructeur de la classe est sous le forme:
 
 ### Exemples:
 > DataTransfert client = new DataTransfert(InetAddress.getByName("subdomain.youdomain.com"), 29150, TransfertType.CLIENT);
+>
 > DataTransfert server = new DataTransfert(null, 29150, TransfertType.CLIENT);
 
 ## Envoyer des données
