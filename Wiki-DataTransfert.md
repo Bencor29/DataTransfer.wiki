@@ -46,4 +46,6 @@ Pour cela, il vous faudra créer une classe implémenté de TransfertListener. V
 
 On imagine que nous sommes dans la fonction `receive(ReceivedString received)` dans un objet implémenté de TransfertListener.
 
-`
+`String str = received.getString();
+
+bla bla`
