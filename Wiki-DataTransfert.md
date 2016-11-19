@@ -7,16 +7,15 @@
 
 Le constructeur de la classe est sous le forme:
 `new DataTransfert(InetAddress, Integer, TransfertType);`
-####
+
 * InetAddress représente l'adresse du serveur (null si on instancie un serveur)
 * Integer représente le port de connexion
 * TransfertType représente le type du DataTransfert (CLIENT ou SERVER)
 
 ### Exemples :
 
-`DataTransfert client = new DataTransfert(InetAddress.getByName("subdomain.youdomain.com"), 29150, TransfertType.CLIENT);`
-
-`DataTransfert server = new DataTransfert(null, 29150, TransfertType.CLIENT);`
+    DataTransfert client = new DataTransfert(InetAddress.getByName("subdomain.youdomain.com"), 29150, TransfertType.CLIENT);
+    DataTransfert server = new DataTransfert(null, 29150, TransfertType.CLIENT);
 
 ## Envoyer des données
 
@@ -26,9 +25,8 @@ La fonction `sendString(String str);` de l'objet DataTransfert est applicable au
 
 ### Exemples :
 
-`client.sendString("Je peux me connecter ?");`
-
-`server.sendString("Oui, aller viens !");`
+    client.sendString("Je peux me connecter ?");
+    server.sendString("Oui, aller viens !");
 
 Ici, un problème survient, la fonction `sendSting` sur un serveur envoie l'information à tous les clients connectés! Il faudra donc, pouvoir répondre uniquement à un client, pour cela il faut d'abord lire les données reçues.
 
@@ -46,6 +44,8 @@ Pour cela, il vous faudra créer une classe implémenté de TransfertListener. V
 
 On imagine que nous sommes dans la fonction `receive(ReceivedString received)` dans un objet implémenté de TransfertListener.
 
-`String str = received.getString();
-
-bla bla`
+    String str = received.getString();
+    if(str.equals("yourPassword")) {
+        received.reply("Mot de passe correct!");
+        logeds.add(received.getSocket());
+    } else received.reply("Mot de passe incorrect!");
