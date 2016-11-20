@@ -1,1 +1,1 @@
-Welcome to the DataTransfert wiki!
+Wiki: https://github.com/Bencor29/DataTransfert/wiki/Wiki-DataTransfert
