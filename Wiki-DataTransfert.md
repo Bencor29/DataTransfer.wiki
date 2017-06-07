@@ -21,7 +21,7 @@ Le constructeur de la classe est sous le forme:
 
 ### Théorie
 
-Il vous faudra créer une classe implémenté de `ConnectionEventListener`, vous devrez ensuite créer la méthode `public void onConnection(ConnectionEvent event)`. L'objet `ConnectionEvent` est composé des méthodes suivantes :
+Il vous faudra créer une classe `extends` de `ConnectionEventListener`, vous devrez ensuite créer la méthode `public void onConnection(ConnectionEvent event)`. L'objet `ConnectionEvent` est composé des méthodes suivantes :
 
 * `deny()` Pour refuser la connexion.
 * `accept()` Pour accepter la connexion (Déjà accepté par défaut).
@@ -32,7 +32,7 @@ Il vous faudra créer une classe implémenté de `ConnectionEventListener`, vous
 
 ### Exemples
 
-    public class EventListener implements ConnectionEventListener {
+    public class EventListener extends ConnectionEventListener {
         
         public static boolean allowConnections = true;
         
