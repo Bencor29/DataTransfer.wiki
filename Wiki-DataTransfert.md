@@ -74,7 +74,7 @@ Pour cela, il vous faudra créer une classe implémenté de `TransfertListener`.
 
     public class Listener implements TransfertListener {
     
-        public ArrayList<Socket> logeds = new ArrayList<Socket>();
+        public static ArrayList<Socket> logeds = new ArrayList<Socket>();
     
         @Override
         public void received(ReceivedString received) {
