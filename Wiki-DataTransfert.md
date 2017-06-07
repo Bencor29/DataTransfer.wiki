@@ -39,6 +39,10 @@ Il vous faudra créer une classe `extends` de `ConnectionEventListener`, vous de
         public static void setAllowConnections(boolean allow) {
             allowConnections = allow;
         }
+
+        public EventListener() {
+            addListener(this);     // On dit à DataTransfert que cette classe écoute les nouvelles connexions
+        }
         
         public void onConnection(ConnectionEvent event) {
             if(!allowConnections)
