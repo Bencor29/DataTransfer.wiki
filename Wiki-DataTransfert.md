@@ -1,112 +1,113 @@
 
 # **Wiki DataTransfert - FR**
 
-## Créer une instance
+## Créer une instance Server
 
 ### Théorie
 
-Le constructeur de la classe est sous le forme:
-`new DataTransfert(InetAddress, Integer, TransfertType);`
+Le constructeur de la classe est sous la forme:
+`new DTServer(Integer)`
 
-* `InetAddress` représente l'adresse du serveur (null si on instancie un serveur)
 * `Integer` représente le port de connexion
-* `TransfertType` représente le type du `DataTransfert` (CLIENT ou SERVER)
 
 ### Exemples
 
-    DataTransfert client = new DataTransfert(InetAddress.getByName("subdomain.yourdomain.com"), 29150, TransfertType.CLIENT);
-    DataTransfert server = new DataTransfert(null, 29150, TransfertType.SERVER);
+    DTServer srv = new DTServer(8888);
 
-## Récupérer les nouvelles connexion
+## Créer une instance Client
 
 ### Théorie
 
-Il vous faudra créer une classe `extends` de `ConnectionEventListener`, vous devrez ensuite créer la méthode `public void onConnection(ConnectionEvent event)`. L'objet `ConnectionEvent` est composé des méthodes suivantes :
+Le constructeur de la classe est sous la forme:
+`new DTClient(InetAddress, Integer)`
 
-* `deny()` Pour refuser la connexion.
-* `accept()` Pour accepter la connexion (Déjà accepté par défaut).
-* `setAccepted(Boolean)` Pour accepter ou refuser avec un `Boolean`.
-* `isAccepted()` Pour savoir si la connexion est accepté.
-* `getSocket()` Pour récupérer le Socket du client.
-* `getAddress()` Pour récupérer l'adresse du client sous forme de `String`.
+* `InetAddress` représente la cible, le serveur sur lequel se connecter
+* `Integer` représente le port de connexion
 
 ### Exemples
 
-    public class EventListener extends ConnectionEventListener {
-        
-        public static boolean allowConnections = true;
-        
-        public static void setAllowConnections(boolean allow) {
-            allowConnections = allow;
-        }
+    DTClient cli = new DTClient(InetAddress.getLocalHost(), 8888);
 
-        public EventListener() {
-            addListener(this);     // On dit à DataTransfert que cette classe écoute les nouvelles connexions
-        }
-        
-        public void onConnection(ConnectionEvent event) {
-            if(!allowConnections)
-                event.deny();
-        }
-    }
+## Récupérer les nouvelles connexion (Serveur)
+
+### Théorie
+
+Deux solutions: Créer une classe `extends` de `ConnectionListener` ou instancier directement un objet ConnectionListener. La méthode qui nous intéresse est onConnection(ConnectionEvent). ConnectionEvent hérite de sa classe mère: Event.
+
+### Méthodes
+
+#### Méthodes de Event
+
+* `getSocket()` Pour récupérer le Socket du client.
+* `getAddress()` Pour récupérer l'adresse IP du client sous forme de String.
+* `send(String)` Pour envoyer des données au client.
+
+#### Méthodes de ConnectionEvent
+
+* `isCancelled` Pour savoir si la connexion a été annulée (par un autre ConnectionListener).
+* `setCancelled(boolean)` Pour définir si la connexion est annulée ou non.
+
+### Exemples
+
+	srv.addListener(new ConnectionListener() {
+		@Override
+		public void onConnection(ConnectionEvent event) {
+			System.out.println("Client connected with ip: " + event.getAddress());
+		}
+	});
+Ici, on affiche l'IP de chaque client qui se connecte.
 
 ## Envoyer des données
 
 ### Théorie
 
-La méthode `sendString(String str);` de l'objet `DataTransfert` est applicable aux clients et aux serveurs.
+On va utiliser la méthode `send(String)` de l'objet `DTClient` ou `broadcast(String)` de l'objet `DTServer`.
 
 ### Exemples
 
-    client.sendString("Je peux me connecter ?");
-    server.sendString("Oui, aller viens !");
+    cli.send("Je peux me connecter ?");
+    srv.broadcast("Oui, aller viens !");
 
-Ici, un problème survient, la méthode `sendString(String);` sur un serveur envoie l'information à tous les clients connectés! Il faudra donc, pouvoir répondre uniquement à un client, pour cela il faut d'abord lire les données reçues.
+Ici, un problème survient, la méthode `broadcast(String)` sur `DTServer` envoie l'information à tous les clients connectés! Si on veux envoyer des données uniquement à un client il faut d'abord lire des données reçues (Ou recevoir une connexion comme vu plus haut).
 
 ## Lire des données reçues
 
 ### Théorie
 
-Pour cela, il vous faudra créer une classe implémenté de `TransfertListener`. Vous devez utiliser la méthode `public void receive(ReceivedString received)`. L'objet `ReceivedString` est composé des méthodes suivante :
+Même chose que pour les nouveaux clients, on peut créer une classe hérité de TransferListener cette fois-ci ou alors instancier directement un objet TransferListener. TransferEvent hérite de Event.
 
-* `getString()` pour récupérer les données
-* `getSocket()` pour vous aider à identifier le client pour les serveurs
-* `reply(String)` pour répondre directement
+### Méthodes de TransferEvent
+
+* `getData()` Pour récupérer les données sous forme de String.
+* `setData(String)` Pour modifier les données (pour les autres TransferListener)
 
 ### Exemples
 
+	srv.addListener(new TransferListener() {
+		@Override
+		public void onReceive(TransferEvent event) {
+			System.out.println("Received \"" + event.getData() + "\" from " + event.getAddress());
+			event.send("Thanks for this awesome data!");
+		}
+	});
 
-    public class Listener implements TransfertListener {
-    
-        public static ArrayList<Socket> logeds = new ArrayList<Socket>();
-    
-        @Override
-        public void received(ReceivedString received) {
-            String str = received.getString();
-            if(str.equals("yourPassword")) {
-                received.reply("Mot de passe correct!");
-                logeds.add(received.getSocket());
-            } else received.reply("Mot de passe incorrect!");
-        }
-    }
-
-Ici, quand on reçoit une chaine de caractère, on vérifie si c'est "yourPassword" et puis on répond en fonction de si c'est le cas ou non.
+Ici on applique sur un serveur mais cela fonctionne aussi sur un client! Quand on reçoit une chaine de caractère, on affiche le contenu sur la console puis on répond
 
 ## Fermer les connections
 
 ### Théorie
 
-Pour les clients il faut utiliser la méthode `closeConnection()` de l'objet `DataTransfert` et pour les serveurs `closeConnections()` du même objet.
+Pour les clients il faut utiliser la méthode `close()` de l'objet `DTClient` et pour les serveurs `stop()` de `DTServer`.
 
 ### Exemples
 
 Pour les client
 
-    dataTransfert.closeConnection();
+    cli.close();
 
 Pour les serveurs
 
-    dataTransfert.closeConnections();
+    srv.stop();
 
 ### Pour toute question, précision ou bugs à signaler, contacter-moi via l'onglet issues:
 ### https://github.com/Bencor29/DataTransfert/issues
