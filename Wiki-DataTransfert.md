@@ -32,7 +32,7 @@ Le constructeur de la classe est sous la forme:
 
 ### Théorie
 
-Deux solutions: Créer une classe `extends` de `ConnectionListener` ou instancier directement un objet ConnectionListener. La méthode qui nous intéresse est onConnection(ConnectionEvent). ConnectionEvent hérite de sa classe mère: Event.
+Deux solutions: Créer une classe `extends` de `ConnectionListener` ou instancier directement un objet `ConnectionListener`. La méthode qui nous intéresse est `onConnection(ConnectionEvent)`. `ConnectionEvent` hérite de sa classe mère: `Event`.
 
 ### Méthodes
 
@@ -74,12 +74,12 @@ Ici, un problème survient, la méthode `broadcast(String)` sur `DTServer` envoi
 
 ### Théorie
 
-Même chose que pour les nouveaux clients, on peut créer une classe hérité de TransferListener cette fois-ci ou alors instancier directement un objet TransferListener. TransferEvent hérite de Event.
+Même chose que pour les nouveaux clients, on peut créer une classe hérité de `TransferListener` cette fois-ci ou alors instancier directement un objet `TransferListener`. `TransferEvent` hérite de `Event`.
 
 ### Méthodes de TransferEvent
 
 * `getData()` Pour récupérer les données sous forme de String.
-* `setData(String)` Pour modifier les données (pour les autres TransferListener)
+* `setData(String)` Pour modifier les données (pour les autres `TransferListener`)
 
 ### Exemples
 
