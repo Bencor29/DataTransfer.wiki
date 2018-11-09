@@ -1,5 +1,5 @@
 
-# **Wiki DataTransfert - FR**
+# **Wiki DataTransfer - FR**
 
 ## Créer une instance Server
 
